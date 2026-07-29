@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="探索你内心的灵魂颜色，发现真实的自己">
+    <title>灵魂颜色测试 · 发现真实的自己</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 加载动画 -->
+    <div id="loader" class="loader-container">
+        <div class="loader-content">
+            <div class="loader-circle"></div>
+            <p class="loader-text" data-i18n="loader_text">正在唤醒你的灵魂...</p>
+        </div>
+    </div>
+
+    <!-- 主容器 -->
+    <main id="app" class="app-container hidden">
+        
+        <!-- 语言切换按钮 -->
+        <div class="lang-switcher" id="lang-switcher">
+            <button class="lang-btn active" data-lang="zh">中</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        
+        <!-- 首页封面 -->
+        <section id="cover-page" class="page cover-page active">
+            <div class="bg-decor">
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+                <div class="blob blob-3"></div>
+            </div>
+            
+            <div class="cover-content fade-in">
+                <div class="cover-emoji">
+                    <span class="floating-emoji">✨</span>
+                </div>
+                
+                <h1 class="cover-title">
+                    <span class="title-main" data-i18n="title_main">灵魂颜色测试</span>
+                    <span class="title-sub" data-i18n="title_sub">Discover Your Soul Color</span>
+                </h1>
+                
+                <p class="cover-desc">
+                    <span data-i18n="desc_line1">每一个灵魂都有属于自己的颜色</span><br>
+                    <span data-i18n="desc_line2">温柔的✨ 热烈的🔥 宁静的🌙 自由的🌊</span><br>
+                    <span class="desc-highlight" data-i18n="desc_highlight">你的灵魂是什么颜色呢？</span>
+                </p>
+                
+                <div class="cover-features">
+                    <div class="feature-item">
+                        <span class="feature-icon">📑</span>
+                        <span data-i18n="feature_questions">精选题库</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">💫</span>
+                        <span data-i18n="feature_random">随机10道测试</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🌸</span>
+                        <span data-i18n="feature_report">专属解读报告</span>
+                    </div>
+                </div>
+                
+                <button class="btn-start" id="btn-start">
+                    <span class="btn-text" data-i18n="btn_start">开始探索</span>
+                    <span class="btn-arrow">→</span>
+                    <div class="btn-shine"></div>
+                </button>
+                
+                <p class="cover-tip" data-i18n="cover_tip">本测试仅供娱乐参考，愿它能带给你片刻温柔</p>
+                
+                <footer class="site-footer">
+                    <div class="footer-links">
+                        <a href="https://zxzvlog.mysxl.cn/" target="_blank" rel="noopener" class="footer-link">张小泽博客</a>
+                        <span class="footer-sep">·</span>
+                        <a href="https://xzyh.mysxl.cn/" target="_blank" rel="noopener" class="footer-link">小泽映画</a>
+                    </div>
+                    <p class="footer-copy">© 张小泽 All Rights Reserved</p>
+                </footer>
+            </div>
+        </section>
+
+        <!-- 答题页面 -->
+        <section id="quiz-page" class="page quiz-page">
+            <div class="quiz-header">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span id="current-num">1</span>
+                        <span class="progress-divider">/</span>
+                        <span id="total-num">10</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quiz-body">
+                <div class="question-card" id="question-card">
+                    <div class="question-number" id="question-number">Question 1</div>
+                    <h2 class="question-text" id="question-text"></h2>
+                    
+                    <div class="options-container" id="options-container">
+                        <!-- 选项动态生成 -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quiz-footer">
+                <p class="quiz-tip" data-i18n="quiz_tip">请选择最符合你当下感受的答案</p>
+                <footer class="site-footer footer-quiz">
+                    <div class="footer-links">
+                        <a href="https://zxzvlog.mysxl.cn/" target="_blank" rel="noopener" class="footer-link">张小泽博客</a>
+                        <span class="footer-sep">·</span>
+                        <a href="https://xzyh.mysxl.cn/" target="_blank" rel="noopener" class="footer-link">小泽映画</a>
+                    </div>
+                    <p class="footer-copy">© 张小泽 All Rights Reserved</p>
+                </footer>
+            </div>
+        </section>
+
+        <!-- 结果页面 -->
+        <section id="result-page" class="page result-page">
+            <div class="result-bg" id="result-bg">
+                <div class="result-blob"></div>
+                <div class="result-blob-2"></div>
+            </div>
+            
+            <div class="result-content fade-in-slow" id="result-content">
+                <div class="result-emoji-wrapper">
+                    <span class="result-emoji" id="result-emoji">🌸</span>
+                </div>
+                
+                <div class="result-type-label" data-i18n="result_type_label">你的灵魂颜色是</div>
+                <h1 class="result-title" id="result-title">温柔粉晶</h1>
+                <p class="result-subtitle" id="result-subtitle">你的内心如春日暖阳般温柔</p>
+                
+                <div class="result-divider">
+                    <span class="divider-dot"></span>
+                    <span class="divider-line"></span>
+                    <span class="divider-dot"></span>
+                </div>
+                
+                <div class="result-description">
+                    <p id="result-desc-1"></p>
+                    <p id="result-desc-2"></p>
+                </div>
+                
+                <div class="result-traits" id="result-traits">
+                    <!-- 特质标签动态生成 -->
+                </div>
+                
+                <div class="result-advice">
+                    <h3 class="advice-title" data-i18n="advice_title">💌 给你的一封信</h3>
+                    <p id="result-advice"></p>
+                </div>
+                
+                <div class="result-actions">
+                    <button class="btn-copy" id="btn-copy">
+                        <span class="btn-icon">📋</span>
+                        <span id="copy-text" data-i18n="btn_copy">复制结果</span>
+                    </button>
+                    <button class="btn-restart" id="btn-restart">
+                        <span class="btn-icon">🔄</span>
+                        <span data-i18n="btn_restart">重新测试</span>
+                    </button>
+                </div>
+                
+                <footer class="site-footer footer-result">
+                    <div class="footer-links">
+                        <a href="https://zxzvlog.mysxl.cn/" target="_blank" rel="noopener" class="footer-link">张小泽博客</a>
+                        <span class="footer-sep">·</span>
+                        <a href="https://xzyh.mysxl.cn/" target="_blank" rel="noopener" class="footer-link">小泽映画</a>
+                    </div>
+                    <p class="footer-copy">© 张小泽 All Rights Reserved</p>
+                </footer>
+            </div>
+        </section>
+    </main>
+
+    <!-- 复制成功提示 -->
+    <div id="toast" class="toast">
+        <span class="toast-icon">✓</span>
+        <span class="toast-text">已复制到剪贴板</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
